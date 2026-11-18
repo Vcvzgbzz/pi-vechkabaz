@@ -366,7 +366,7 @@ export default function (pi: ExtensionAPI) {
   });
 
   /** Extract a session's new turns into memory and (unless extractOnly) rewrite the status note, in a process that outlives pi. */
-  const runUpdater = (session: string | undefined, cwd: string, extractOnly: boolean) => {
+  const runUpdater = (session: string | undefined, cwd: string, extractOnly: boolean, model = "coder-max") => {
     const key = resolveKey(readJson(KEY_FILE)?.apiKey);
     if (!session || !existsSync(session) || !key || !existsSync(UPDATER)) return;
     const child = spawn(process.execPath, [UPDATER], {
@@ -384,12 +384,15 @@ export default function (pi: ExtensionAPI) {
         PROJECT_DIR: cwd,
         CHECKPOINT_FILE: CHECKPOINTS,
         STATUS: extractOnly ? "0" : "1",
+        STATUS_MODEL: model,
       },
     });
     child.unref();
   };
   const updateStatus = (ctx: any) => {
-    if (userTurns > 0) runUpdater(ctx.sessionManager?.getSessionFile?.(), ctx.cwd, false);
+    // The session's own on-box model, so writing the note never swaps it off the card for coder-max.
+    const model = ctx.model?.provider === PROVIDER && onBox.has(ctx.model.id) ? ctx.model.id : undefined;
+    if (userTurns > 0) runUpdater(ctx.sessionManager?.getSessionFile?.(), ctx.cwd, false, model);
   };
 
   // Idle: a session left open still gets its memories taken, 30 minutes after the last turn.
