@@ -629,6 +629,7 @@ export default async function (pi: ExtensionAPI) {
     name: "web_fetch",
     label: "Web fetch",
     description: "Fetch a public web page or PDF and return its readable text.",
+    promptSnippet: "Read a web page or PDF in full, such as a search result or a docs link",
     parameters: Type.Object({ url: Type.String({ description: "http(s) URL to read" }) }),
     async execute(_id, params, signal) {
       try {

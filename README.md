@@ -37,6 +37,9 @@ on this machine instead, and `/memory cloud` moves them back.
 - Before each message, notes relevant to it are recalled automatically and shown to the
   model in full; you see a `↳ recalled …` line when that happens. Short replies and
   unrelated questions recall nothing. (Cloud mode only: the search runs on the server.)
+- It looks notes up itself: before deploying, connecting to something or touching unfamiliar code,
+  and when a command fails. Notes show their age and are treated as leads: the code wins, and a
+  note that turns out wrong gets fixed.
 - Memory is only used with models that run on ai.vechkabaz.com's own hardware. With a
   peer model (fable-711) pi sends no notes and the memory tool is off.
 - At the end of each session it updates a short status note for the project (goal, what
